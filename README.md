@@ -47,7 +47,7 @@ To run the example locally, you need to:
 
 2. Create a development application in the [Clerk Dashboard](https://dashboard.clerk.com?utm_source=readme&utm_medium=owned&utm_campaign=chrome-extension&utm_content=10-24-2023&utm_term=clerk-chrome-extension-demo) and [enable the Native API](https://clerk.com/docs/chrome-extension/getting-started/quickstart#enable-native-api).
 
-3. In the Clerk Dashboard, navigate to your development instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page and turn off **Challenge suspicious sign-ups** and **Require Device Intelligence checks**. Development instances treat the extension as a browser, and it can't run these checks, so sign-ups fail while they're on. These settings also apply to the web app's development sign-ups. Leave them on for production. If you clone your development instance to create your production instance, the clone copies these settings, so turn both back on in production. Because the Native API is public, attackers can also use it to bypass challenge-based protections. See [Native API considerations](https://clerk.com/docs/guides/protect/getting-started#native-api-considerations) and [Turn off bot protection](https://clerk.com/docs/chrome-extension/getting-started/quickstart#turn-off-bot-protection).
+3. In the Clerk Dashboard, navigate to your development instance's [**Protections**](https://dashboard.clerk.com/~/protect/protections) page and turn off **Challenge suspicious sign-ups** and **Require Device Intelligence checks**. Development instances treat the extension as a browser, and it can't run these checks, so sign-ups fail while they're on. These settings also apply to the web app's development sign-ups. See [Turn off bot protection](https://clerk.com/docs/chrome-extension/getting-started/quickstart#turn-off-bot-protection).
 
 4. Copy the [`.env.development.example` file](./apps/chrome-extension/.env.development.example) to `/apps/chrome-extension/.env.development` and add the required environment variables.
 
@@ -74,6 +74,13 @@ To run the example locally, you need to:
 11. Open the web app at [http://localhost:5173](http://localhost:5173) in the same Chrome window that runs the extension, then open the extension and sign in. In development, the extension needs the dev browser cookie that Clerk sets when the web app loads. WXT opens Chrome with a fresh profile each time `pnpm dev` starts, so load the web app again after every restart.
 
 To build the extension for production with `pnpm build` or `pnpm zip`, create `/apps/chrome-extension/.env.production` with the same three variables, using your production instance's values. Production builds read `.env.production`, not `.env.development`, and stop with an error if a value is missing.
+
+Your production instance also needs two settings in the Clerk Dashboard:
+
+- On the [**Native applications**](https://dashboard.clerk.com/~/native-applications) page, enable the Native API. It's off by default, even if you cloned your development instance.
+- On the [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, ensure that **Challenge suspicious sign-ups** and **Require Device Intelligence checks** are on. If you cloned your development instance, the clone copied them turned off. Your production extension uses the Native API, and neither protection applies to native clients.
+
+For the remaining steps, see [Deploy a Chrome Extension to production](https://clerk.com/docs/guides/development/deployment/chrome-extension).
 
 ### Troubleshooting
 

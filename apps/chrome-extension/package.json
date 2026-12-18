@@ -2,7 +2,7 @@
   "name": "chrome-extension",
   "description": "Clerk sign-in, sync host, and background service worker tokens in a WXT Chrome Extension.",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
     "dev": "wxt",
