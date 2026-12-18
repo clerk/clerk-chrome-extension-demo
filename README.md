@@ -77,7 +77,7 @@ To build the extension for production with `pnpm build` or `pnpm zip`, create `/
 
 Your production instance also needs two settings in the Clerk Dashboard:
 
-- On the [**Native applications**](https://dashboard.clerk.com/~/native-applications) page, enable the Native API. It's off by default, even if you cloned your development instance.
+- On the [**Native applications**](https://dashboard.clerk.com/~/native-applications) page, enable the Native API. It's off by default. If you cloned your development instance, the clone keeps it on only if the development instance has iOS or Android apps registered.
 - On the [**Protections**](https://dashboard.clerk.com/~/protect/protections) page, ensure that **Challenge suspicious sign-ups** and **Require Device Intelligence checks** are on. If you cloned your development instance, the clone copied them turned off. Your production extension uses the Native API, and neither protection applies to native clients.
 
 For the remaining steps, see [Deploy a Chrome Extension to production](https://clerk.com/docs/guides/development/deployment/chrome-extension).
